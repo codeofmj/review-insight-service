@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analyzer</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 헤더 영역 -->
+    <header class="header">
+        <div class="header-content">
+            <h1>AI Sentiment Analyzer</h1>
+            <!-- 임시 GitHub 링크 표기 -->
+            <a href="#" class="header-link">GitHub</a>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="main-container">
+        <!-- 서비스 설명 (Hero) 영역 -->
+        <section class="hero-section">
+            <h2>AI로 텍스트의 감성을 분석하세요</h2>
+            <p>입력한 문장의 긍정, 부정, 중립 여부를 빠르게 확인할 수 있습니다.</p>
+        </section>
+
+        <!-- 텍스트 입력 카드 영역 -->
+        <section class="input-card">
+            <!-- 감성 분석을 위한 텍스트 입력 창 -->
+            <textarea id="text-input" placeholder="분석할 문장을 입력하세요. 예: 오늘 강의가 정말 만족스러웠어요." maxlength="1000"></textarea>
+            
+            <!-- 글자 수 카운터 -->
+            <div class="char-count"><span id="char-current">0</span> / 1000</div>
+            
+            <!-- 에러 메시지 표시 영역 (기본적으로 숨김) -->
+            <div id="error-message" class="error-message hidden"></div>
+            
+            <!-- 감성분석 요청 버튼 -->
+            <button id="analyze-btn" disabled>감성분석</button>
+        </section>
+    </main>
+
+    <!-- 분석 결과 모달 (기본적으로 숨김 처리: hidden 클래스 적용) -->
+    <div id="result-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>분석 결과</h3>
+            
+            <!-- 감성과 신뢰도 표시 -->
+            <div class="result-header">
+                <span id="result-sentiment" class="sentiment-badge">긍정</span>
+                <span id="result-confidence" class="confidence-text">신뢰도 0%</span>
+            </div>
+            
+            <!-- 구분선 -->
+            <hr class="divider">
+            
+            <!-- 분석 이유 표시 -->
+            <p id="result-reason" class="reason-text">이유가 여기에 표시됩니다.</p>
+            
+            <!-- 모달 닫기 버튼 -->
+            <button id="close-modal-btn" class="close-btn">닫기</button>
+        </div>
+    </div>
+
+    <!-- 기능 동작을 위한 JS 연결 -->
+    <script src="app.js"></script>
+</body>
+</html>
